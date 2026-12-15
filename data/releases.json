@@ -23,6 +23,17 @@
       "presave": "https://release.landr.com/991061432100",
       "listen": "",
       "tags": ["Clean"]
+    },
+    {
+      "id": "almost",
+      "title": "Almost",
+      "date": "2027-01-15",
+      "kind": "New single",
+      "blurb": "",
+      "cover": "images/covers/almost.jpg",
+      "presave": "",
+      "listen": "",
+      "tags": ["Clean"]
     }
   ]
 }
