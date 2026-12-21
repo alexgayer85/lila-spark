@@ -224,7 +224,9 @@
     state.editIndex = 0;
     buildEstimates(els.audio.duration);
     renderLyrics(-1);
-    if (els.lyrics) els.lyrics.dataset.active = "";
+    /* "-1" (not "") so the first timeupdate sees a change and highlights line 0:
+       Number("") === 0, which made the first line stay unhighlighted. */
+    if (els.lyrics) els.lyrics.dataset.active = "-1";
     renderEditor();
   }
 

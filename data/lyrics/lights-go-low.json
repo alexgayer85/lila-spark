@@ -1,154 +1,154 @@
 {
   "title": "Sweet Shock (Lights Go Low)",
-  "durationHint": 210,
+  "durationHint": 205,
   "timed": true,
   "lines": [
     {
       "text": "Lights down low and I can feel you watching me",
       "section": "Verse 1",
-      "t": 31.51
+      "t": 31.23
     },
     {
       "text": "Move a little closer, let the rhythm set you free",
       "section": "Verse 1",
-      "t": 35.3
+      "t": 35.02
     },
     {
       "text": "I don’t need to say a word, my body does the talk",
       "section": "Verse 1",
-      "t": 39.38
+      "t": 39.1
     },
     {
       "text": "Every step I take, I own the floor, I own the block",
       "section": "Verse 1",
-      "t": 43.14
+      "t": 42.86
     },
     {
       "text": "Come a little closer now, don’t be shy",
       "section": "Pre-Chorus",
-      "t": 47.75
+      "t": 47.47
     },
     {
       "text": "One taste of this and baby you’ll know why",
       "section": "Pre-Chorus",
-      "t": 55.58
+      "t": 55.3
     },
     {
       "text": "Yeah yeah yeah",
       "section": "Pre-Chorus",
-      "t": 66.11
+      "t": 65.83
     },
     {
       "text": "Sweet shock, hit me when the lights go low",
       "section": "Chorus",
-      "t": 67.95
+      "t": 67.67
     },
     {
       "text": "Move with me, baby, don’t let go",
       "section": "Chorus",
-      "t": 71.85
+      "t": 71.57
     },
     {
       "text": "I don’t wanna stop, I just wanna drop",
       "section": "Chorus",
-      "t": 75.78
+      "t": 75.5
     },
     {
       "text": "Sweet shock, give it to me non-stop",
       "section": "Chorus",
-      "t": 79.98
+      "t": 79.7
     },
     {
       "text": "♪ ♪ ♪",
       "section": "Instrumental",
-      "t": 83.86,
+      "t": 83.58,
       "break": true
     },
     {
       "text": "Think you run the room, baby look at you",
       "section": "Verse 2",
-      "t": 98.6
+      "t": 98.32
     },
     {
       "text": "Following my every move in all, all I do",
       "section": "Verse 2",
-      "t": 102.58
+      "t": 102.3
     },
     {
       "text": "I don’t have to try, I let you come to me",
       "section": "Verse 2",
-      "t": 106.67
+      "t": 106.39
     },
     {
       "text": "Watch you lose your cool the moment that you see",
       "section": "Verse 2",
-      "t": 110.27
+      "t": 109.99
     },
     {
       "text": "Come a little closer now, don’t be shy",
       "section": "Pre-Chorus",
-      "t": 115.08
+      "t": 114.8
     },
     {
       "text": "One taste of this and baby you’ll know why",
       "section": "Pre-Chorus",
-      "t": 122.85
+      "t": 122.57
     },
     {
       "text": "Sweet shock, hit me when the lights go low",
       "section": "Chorus",
-      "t": 133.28
+      "t": 133.0
     },
     {
       "text": "Move with me, baby, don’t let go",
       "section": "Chorus",
-      "t": 137.56
+      "t": 137.28
     },
     {
       "text": "I don’t wanna stop, I just wanna drop",
       "section": "Chorus",
-      "t": 141.15
+      "t": 140.87
     },
     {
       "text": "Sweet shock, give it to me non-stop",
       "section": "Chorus",
-      "t": 145.31
+      "t": 145.03
     },
     {
       "text": "♪ ♪ ♪",
       "section": "Instrumental",
-      "t": 149.21,
+      "t": 148.93,
       "break": true
     },
     {
       "text": "No more playing games, baby this is real",
       "section": "Bridge",
-      "t": 177.72
+      "t": 177.44
     },
     {
       "text": "Give in to the way I make you feel",
       "section": "Bridge",
-      "t": 181.45
+      "t": 181.17
     },
     {
       "text": "Sweet shock, hit me when the lights go low",
       "section": "Bridge",
-      "t": 188.78
+      "t": 188.5
     },
     {
       "text": "Move with me, baby, don’t let go",
       "section": "Bridge",
-      "t": 193.0
+      "t": 192.72
     },
     {
       "text": "I don’t wanna stop, I just wanna drop",
       "section": "Bridge",
-      "t": 196.5
+      "t": 196.22
     },
     {
       "text": "Sweet shock, give it to me non-stop",
       "section": "Bridge",
-      "t": 201.09
+      "t": 200.81
     }
   ]
 }

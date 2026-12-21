@@ -66,7 +66,7 @@
           "title": "Almost",
           "description": "Yearning mid-tempo pop-rock about a love that came close enough to haunt her.",
           "audio": "audio/almost.mp3",
-          "cover": null,
+          "cover": "images/covers/almost.jpg",
           "explicit": false,
           "featured": false,
           "lyrics": "almost"
@@ -77,7 +77,7 @@
           "title": "Slow Burn",
           "description": "Sensual mid-tempo R&B about taking the night slow and meaning every second of it.",
           "audio": "audio/slow-burn.mp3",
-          "cover": null,
+          "cover": "images/covers/slow-burn.jpg",
           "explicit": false,
           "featured": false,
           "lyrics": "slow-burn"
@@ -112,7 +112,7 @@
           "title": "No Apologies",
           "description": "Empowering pop-rock about taking up space and refusing to say sorry for it.",
           "audio": "audio/no-apologies.mp3",
-          "cover": null,
+          "cover": "images/covers/no-apologies.jpg",
           "explicit": false,
           "featured": false,
           "lyrics": "no-apologies",
@@ -136,7 +136,7 @@
           "title": "Hold Me in the Middle",
           "description": "Tender mid-tempo about being little again, swinging between two people who made the world feel light.",
           "audio": "audio/hold-me-in-the-middle.mp3",
-          "cover": null,
+          "cover": "images/covers/hold-me-in-the-middle.jpg",
           "explicit": false,
           "featured": false,
           "lyrics": "hold-me-in-the-middle"
