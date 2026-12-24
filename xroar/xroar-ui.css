@@ -1,0 +1,270 @@
+/* Mobile-friendly front end for XRoar Online on this site. */
+
+:root {
+	--bg: #14161a;
+	--panel: #1e2128;
+	--panel2: #272b34;
+	--line: #3a3f4b;
+	--text: #e8eaee;
+	--muted: #a3a9b6;
+	--accent: #3fbf6f;
+	--accent2: #2f8f55;
+	--key: #2f343e;
+	--key-press: #3fbf6f;
+	color-scheme: dark;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+
+.xr-top {
+	display: flex; align-items: baseline; gap: 0.6em; flex-wrap: wrap;
+	padding: 6px 10px 2px;
+}
+.xr-top h1 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+.xr-sub { color: var(--muted); font-size: 0.8rem; }
+
+.xr-main { max-width: 1100px; margin: 0 auto; padding: 0 6px 12px; }
+
+/* Screen */
+.xr-screen {
+	position: relative;
+	display: flex; justify-content: center;
+	background: #000;
+	border-radius: 6px;
+	overflow: hidden;
+}
+#canvas {
+	display: block;
+	width: 100%;
+	max-width: min(960px, calc((100vh - 330px) * 4 / 3));
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: contain;
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+	background: #000;
+	outline: none;
+	touch-action: manipulation;
+}
+.xr-drop {
+	position: absolute; inset: 0;
+	display: flex; align-items: center; justify-content: center;
+	background: rgba(20, 60, 35, 0.75);
+	border: 3px dashed var(--accent);
+	font-size: 1.1rem; text-align: center; padding: 1em;
+	pointer-events: none;
+}
+.xr-drop[hidden] { display: none; }
+
+/* Launcher / actions bar */
+button, .button, select, summary, label.button {
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+.xr-bar {
+	display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+	margin-top: 6px;
+}
+.xr-games, .xr-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.xr-bar button, .xr-joy button, .xr-options .button {
+	font: inherit; font-size: 0.9rem;
+	color: var(--text);
+	background: var(--panel2);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 8px 12px;
+	min-height: 40px;
+	cursor: pointer;
+}
+.xr-games button { background: #243b2e; border-color: #356b4a; font-weight: 600; }
+.xr-games button[aria-current='true'] { background: var(--accent2); border-color: var(--accent); }
+.xr-bar button[aria-pressed='true'] { background: #2c4a6e; border-color: #4b7bb0; }
+.xr-bar button:active, .xr-joy button:active { filter: brightness(1.25); }
+
+.xr-hint { margin: 6px 2px; color: var(--muted); font-size: 0.85rem; min-height: 1.2em; }
+
+/* Inputs: joystick + keyboard together */
+.xr-inputs {
+	display: grid;
+	grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+	gap: 8px;
+	align-items: stretch;
+}
+.xr-inputs.hide-joy { grid-template-columns: 1fr; }
+.xr-inputs.hide-kb { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.xr-joy, .xr-kb {
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	padding: 6px;
+	min-width: 0;
+}
+.xr-joy[hidden], .xr-kb[hidden] { display: none; }
+
+.xr-joy-head, .xr-kb-head {
+	display: flex; justify-content: space-between; align-items: center; gap: 6px;
+	font-size: 0.8rem; color: var(--muted); margin-bottom: 6px;
+}
+.xr-seg { display: inline-flex; }
+.xr-seg button { border-radius: 0; min-height: 32px; padding: 4px 8px; font-size: 0.8rem; }
+.xr-seg button:first-child { border-radius: 6px 0 0 6px; }
+.xr-seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.xr-seg button[aria-pressed='true'] { background: #2c4a6e; }
+#joy-port { min-height: 32px; padding: 4px 8px; font-size: 0.8rem; }
+.xr-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+
+.xr-joy-body { display: flex; align-items: center; justify-content: space-around; gap: 6px; }
+.xr-stick, .xr-dpad {
+	position: relative;
+	width: min(150px, 40vw);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle, #23272f 0 55%, #1a1d23 56% 100%);
+	border: 2px solid var(--line);
+	touch-action: none;
+	user-select: none; -webkit-user-select: none;
+	flex: none;
+}
+.xr-stick-handle {
+	position: absolute; left: 50%; top: 50%;
+	width: 42%; height: 42%;
+	margin: -21% 0 0 -21%;
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, #6a7280, #3b414c);
+	border: 1px solid #7c8494;
+	pointer-events: none;
+}
+.xr-dpad { border-radius: 18%; background: #1a1d23; }
+.xr-dpad::before, .xr-dpad::after { content: ''; position: absolute; background: #2c313b; border-radius: 6px; }
+.xr-dpad::before { left: 34%; right: 34%; top: 4%; bottom: 4%; }
+.xr-dpad::after { top: 34%; bottom: 34%; left: 4%; right: 4%; }
+.xr-dpad-arrow { position: absolute; color: #9aa2b1; font-size: 0.9rem; z-index: 1; pointer-events: none; }
+.xr-dpad-arrow.up { top: 6%; left: 50%; transform: translateX(-50%); }
+.xr-dpad-arrow.down { bottom: 6%; left: 50%; transform: translateX(-50%); }
+.xr-dpad-arrow.left { left: 7%; top: 50%; transform: translateY(-50%); }
+.xr-dpad-arrow.right { right: 7%; top: 50%; transform: translateY(-50%); }
+.xr-dpad[data-dir~='up'] .up, .xr-dpad[data-dir~='down'] .down, .xr-dpad[data-dir~='left'] .left, .xr-dpad[data-dir~='right'] .right { color: var(--accent); }
+
+.xr-fire { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.xr-fire-btn {
+	width: 58px; height: 58px; border-radius: 50% !important;
+	font-size: 1.2rem !important; font-weight: 700;
+	background: #5a2a2a !important; border-color: #8a4444 !important;
+	touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.xr-fire-btn.fire-a { background: #6e2f2f !important; }
+.xr-fire-btn.pressed { background: #d9534f !important; }
+.xr-joy-status { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+/* Keyboard */
+.xr-keys { display: flex; flex-direction: column; gap: 4px; user-select: none; -webkit-user-select: none; }
+.kb-row { display: flex; gap: 3px; justify-content: center; }
+.kb-row .sp { flex: var(--w, 1) 1 0; min-width: 0; }
+.key {
+	flex: var(--w, 1) 1 0;
+	min-width: 0;
+	display: flex; flex-direction: column; align-items: center; justify-content: center;
+	height: clamp(34px, 6.2vw, 48px);
+	background: var(--key);
+	border: 1px solid #454b58;
+	border-bottom-width: 2px;
+	border-radius: 6px;
+	font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+	line-height: 1.05;
+	color: var(--text);
+	cursor: pointer;
+	touch-action: none;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.key small { font-size: 0.62em; color: var(--muted); }
+.key.mod { background: #262a33; font-size: clamp(0.6rem, 1.9vw, 0.8rem); }
+.key.pressed { background: var(--key-press); color: #06170c; border-color: #7fe0a2; }
+.key.pressed small { color: #0d2b18; }
+.key.latched { background: #c9a227; color: #1a1400; border-color: #f0cf5a; }
+.key.coco3-only, .key.mc10-hide { }
+
+/* Options panel */
+.xr-options {
+	margin-top: 10px;
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+}
+.xr-options > summary { cursor: pointer; padding: 10px 12px; font-weight: 600; }
+.xr-options[open] > summary { border-bottom: 1px solid var(--line); }
+.xr-media { padding: 8px 12px 0; }
+.xr-media h3 { margin: 4px 0; font-size: 0.95rem; }
+.xr-media-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.xr-media-status { margin: 4px 0; color: var(--accent); font-size: 0.85rem; min-height: 1.1em; }
+.xr-media-note { margin: 4px 0 8px; color: var(--muted); font-size: 0.8rem; }
+
+/* Re-theme upstream XRoar controls */
+#controls { padding: 6px 10px 10px; }
+#controls .tab-label { color: var(--text); border-color: var(--line) !important; background: var(--panel2); cursor: pointer; }
+#controls > input[type=radio]:checked + .tab-label { border-color: var(--accent) !important; background: #243b2e; }
+#controls .tab-content { color: var(--text); }
+#controls .column { max-width: 100%; }
+.button, select {
+	background-color: var(--panel2); color: var(--text); border-color: var(--line);
+}
+.button:hover, select:hover { background-color: #333945; }
+#controls a { color: #7cc4ff; }
+#controls table { max-width: 100%; }
+input[type=range] { max-width: 60vw; }
+
+footer.xroar-credit { font-size: 0.8em; margin: 1em 10px; border-top: 1px solid var(--line); padding-top: 0.5em; color: var(--muted); max-width: 1100px; }
+footer.xroar-credit a { color: #7cc4ff; }
+footer.xroar-credit { margin-left: auto; margin-right: auto; }
+
+/* Phones: portrait */
+@media (max-width: 700px) {
+	.xr-inputs { grid-template-columns: 1fr; }
+	.xr-joy-body { justify-content: space-evenly; }
+	.xr-stick, .xr-dpad { width: 140px; }
+	.xr-fire { flex-direction: row-reverse; gap: 14px; }
+	.xr-bar button { padding: 7px 9px; font-size: 0.85rem; }
+	#controls .column { float: none; width: 100% !important; }
+}
+
+/* Phone landscape: screen on the left, controls on the right */
+@media (orientation: landscape) and (max-height: 520px) {
+	.xr-top { display: none; }
+	.xr-main {
+		max-width: none;
+		display: grid;
+		grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+		grid-template-areas: "screen bar" "screen hint" "screen inputs" "options options" "foot foot";
+		gap: 4px 8px;
+		align-content: start;
+	}
+	.xr-screen { grid-area: screen; align-self: start; }
+	.xr-bar { grid-area: bar; margin-top: 2px; }
+	.xr-hint { grid-area: hint; margin: 2px; font-size: 0.75rem; }
+	.xr-inputs { grid-area: inputs; grid-template-columns: minmax(0, 170px) minmax(0, 1fr); }
+	.xr-inputs.hide-joy { grid-template-columns: 1fr; }
+	.xr-options { grid-area: options; }
+	#canvas { max-width: 100%; max-height: calc(100vh - 8px); width: auto; margin: 0 auto; }
+	.xr-inputs { grid-template-columns: minmax(0, 128px) minmax(0, 1fr); }
+	.xr-stick, .xr-dpad { width: 76px; }
+	.xr-joy-body { flex-direction: column; }
+	.xr-fire { flex-direction: row; }
+	.xr-joy-head { flex-wrap: wrap; }
+	.xr-kb-head { font-size: 0.7rem; }
+	.key { font-size: 0.62rem; }
+	.key small { display: none; }
+	.xr-fire { flex-direction: column; gap: 6px; }
+	.xr-fire-btn { width: 40px; height: 40px; font-size: 0.95rem !important; }
+	.xr-joy-status { display: none; }
+	.key { height: 30px; }
+	.xr-bar button { min-height: 32px; padding: 4px 8px; font-size: 0.78rem; }
+	footer.xroar-credit { grid-area: foot; }
+}

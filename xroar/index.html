@@ -2,18 +2,18 @@
 <html lang='en-GB'>
 <head>
 <meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
 <meta name='robots' content='noindex, nofollow'>
 <meta name='description' content='XRoar Online: Dragon and Tandy 8-bit computer emulator in a browser using WebAssembly.'>
 <title>XRoar Online</title>
 <link rel='icon' href='tinydragon.png'>
-<style media='screen'>@import url('xroar-wasm.css');</style>
-<style>
-body { font-family: sans-serif; margin: 0.5em; background: #fff; color: #000; }
-footer.xroar-credit { font-size: 0.85em; margin-top: 1em; border-top: 1px solid #ccc; padding-top: 0.5em; }
-</style>
+<link rel='stylesheet' href='xroar-wasm.css'>
+<link rel='stylesheet' href='xroar-ui.css'>
 </head>
 <body>
+<header class='xr-top'><h1>XRoar Online</h1><span class='xr-sub'>Tandy Color Computer &amp; Dragon emulator</span></header>
+<main class='xr-main'>
+<section class='xr-screen' id='screen-wrap'>
 <!--
 
 XRoar web furniture.
@@ -38,11 +38,77 @@ be a better way to make this usable...
 <!-- This file declares an object called 'software' that is used to populate a
      selection of drop-downs providing access to online software images. -->
 <script src="software.js"></script>
+<script src="games.js"></script>
 
 <!-- Canvas for Wasm to draw into -->
 <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+
+<div class='xr-drop' id='drop-hint' hidden>Drop a disk, tape, cartridge (.rom/.ccc) or program file to load it</div>
+</section>
+
+<!-- Game launcher and quick actions -->
+<nav class='xr-bar' aria-label='Games and quick actions'>
+	<div class='xr-games' id='game-buttons'></div>
+	<div class='xr-actions'>
+		<button type='button' id='btn-keyboard' aria-pressed='true' title='Show or hide the onscreen keyboard'>Keyboard</button>
+		<button type='button' id='btn-joystick' aria-pressed='true' title='Show or hide the onscreen joystick'>Joystick</button>
+		<button type='button' id='btn-reset' title='Hard reset the emulated machine'>Reset</button>
+		<button type='button' id='btn-mute' aria-pressed='false' title='Mute or unmute sound'>Mute</button>
+		<button type='button' id='btn-fullscreen' title='Full screen (Control+F exits)'>Fullscreen</button>
+		<button type='button' id='btn-options' aria-expanded='false' aria-controls='options-panel' title='Show XRoar file, hardware, video and audio controls'>Options</button>
+	</div>
+</nav>
+<p class='xr-hint' id='game-hint' role='status'>CoCo 3, 512K, RGB. Pick a game above, or type at the BASIC prompt.</p>
+
+<!-- Onscreen joystick and keyboard: both visible together -->
+<section class='xr-inputs' id='touch-inputs' aria-label='Onscreen joystick and keyboard'>
+	<div class='xr-joy' id='joy-panel'>
+		<div class='xr-joy-head'>
+			<div class='xr-seg' role='group' aria-label='Joystick style'>
+				<button type='button' id='joy-mode-stick' aria-pressed='true'>Stick</button>
+				<button type='button' id='joy-mode-dpad' aria-pressed='false'>D-Pad</button>
+			</div>
+			<button type='button' id='joy-port' title='Swap which joystick port the onscreen joystick controls'>Port: Right</button>
+		</div>
+		<div class='xr-joy-body'>
+			<div class='xr-stick' id='stick' aria-label='Thumbstick'>
+				<div class='xr-stick-handle' id='stick-handle'></div>
+			</div>
+			<div class='xr-dpad' id='dpad' aria-label='D-pad' hidden>
+				<span class='xr-dpad-arrow up'>&#x25B2;</span><span class='xr-dpad-arrow down'>&#x25BC;</span><span class='xr-dpad-arrow left'>&#x25C0;</span><span class='xr-dpad-arrow right'>&#x25B6;</span>
+			</div>
+			<div class='xr-fire'>
+				<button type='button' class='xr-fire-btn' id='fire-b' data-btn='1'>B</button>
+				<button type='button' class='xr-fire-btn fire-a' id='fire-a' data-btn='0'>A</button>
+			</div>
+		</div>
+		<div class='xr-joy-status' id='joy-status' aria-live='off'>Centred</div>
+	</div>
+	<div class='xr-kb' id='kb-panel'>
+		<div class='xr-kb-head'>
+			<span id='kb-layout-name'>CoCo keyboard</span>
+			<label class='xr-check'><input type='checkbox' id='sticky-keys' checked> Sticky SHIFT/CTRL/ALT</label>
+		</div>
+		<div class='xr-keys' id='keyboard' data-layout='coco3'></div>
+	</div>
+</section>
+
+<!-- All original XRoar controls live in this collapsible panel -->
+<details class='xr-options' id='options-panel'>
+<summary>Options / Controls: files, cartridges, hardware, video, audio, help</summary>
+<div class='xr-media'>
+	<h3>Load your own media</h3>
+	<p class='xr-media-buttons'>
+	<label class='button' title='Insert a cartridge ROM (.rom or .ccc) and start it'><input type='file' id='cart-file' accept='.rom,.ccc,.ROM,.CCC,.pak,.PAK'>Load cartridge (.rom/.ccc)&hellip;</label>
+	<span class='button' id='cart-eject' role='button' tabindex='0' title='Remove the cartridge and restore the machine&#39;s default cartridge'>Eject cartridge</span>
+	<label class='button' title='Insert a disk image into drive 1'><input type='file' id='disk-file' accept='.dsk,.DSK,.vdk,.VDK,.dmk,.DMK,.jvc,.os9'>Insert disk&hellip;</label>
+	<label class='button' title='Load a program, disk, tape or cartridge and try to run it'><input type='file' id='run-file' onchange='file_input_onload(this,load_type.run,0)'>Run file&hellip;</label>
+	</p>
+	<p class='xr-media-status' id='media-status' role='status'></p>
+	<p class='xr-media-note'>Cartridge ROMs use the <code>.rom</code> or <code>.ccc</code> extension (a <code>.pak</code> file is loaded as <code>.rom</code>). Loading a cartridge resets the machine and starts the cartridge. You can also drop a file onto the screen.</p>
+</div>
 
 <!-- start tabs container -->
 <div id='controls' class="tabs-container">
@@ -271,6 +337,9 @@ be a better way to make this usable...
 
 </div>
 <!-- end tabs container -->
+</details>
+</main>
+
 
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
@@ -280,7 +349,7 @@ be a better way to make this usable...
 		canvas: (function() { return document.getElementById('canvas'); })(),
 		initial_resize: 0,
 		is_fullscreen: 0,
-		arguments: [ '-no-vo-colour-killer', '-no-disk-auto-os9', '-ao-fragments', '3' ],
+		arguments: [ '-default-machine', 'coco3', '-joy-wasm-virtual', '-no-vo-colour-killer', '-no-disk-auto-os9', '-ao-fragments', '3' ],
 	};
 
 	var drive_filename = [ null, null, null, null ];
@@ -809,7 +878,9 @@ be a better way to make this usable...
 			if (arg.includes('=')) {
 				let [k, v] = arg.split('=');
 				v = decodeURIComponent(v.replace(/\+/g, '%20'));
-				if (k === 'nodos') {
+				if (k.toLowerCase() === 'game') {
+						// Handled by xroar-ui.js (hosted game launcher)
+					} else if (k === 'nodos') {
 					Module.ccall('wasm_set_machine_cart', null, [ 'string', 'string', 'string', 'string' ], [ v, null, null, null ]);
 				} else {
 					program[k] = v;
@@ -856,6 +927,7 @@ be a better way to make this usable...
 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
 <!-- Javascript glue code generated by emscripten -->
+<script src="xroar-ui.js"></script>
 <script src="xroar.js"></script>
 
 
@@ -867,7 +939,7 @@ Source: <a href='https://www.6809.org.uk/xroar/'>XRoar home page</a>,
 <a href='xroar-snap.tar.gz'>exact source snapshot used for this build (xroar-snap.tar.gz)</a>,
 <a href='https://www.6809.org.uk/git/xroar.git/'>git repository</a>.
 Original online version: <a href='https://www.6809.org.uk/xroar/online/'>6809.org.uk/xroar/online</a>.
-The emulator files are unmodified; this page and <code>software.js</code> were adapted for this site (site navigation removed, <code>noindex</code> added, empty software catalog).</p>
+The emulator files (<code>xroar.js</code>, <code>xroar.wasm</code>) are unmodified. This page was adapted for this site: site navigation removed, <code>noindex</code> added, empty software catalog, CoCo 3 as the default machine, plus a mobile-friendly layout, an onscreen keyboard and virtual joystick (<code>xroar-ui.js</code>, <code>xroar-ui.css</code>), cartridge loading, and a launcher for three games by Alex Gayer (<code>games.js</code>): Sudoku 2.1, Sea Battle and Trogdor.</p>
 </footer>
 </body>
 </html>
